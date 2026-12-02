@@ -28,7 +28,7 @@ Jason Dionicio Ventura\\\small 20172031480}
 \institute[UNAH--Campus Cortés]{Estructuras Algebraicas I (MM-421)\\
 Universidad Nacional Autónoma de Honduras (UNAH), Campus Cortés\\
 Docente: Lic. Edwin Hernández}
-\date{\today}
+\date{2 de diciembre de 2026}
 
 \begin{document}
 
@@ -191,9 +191,13 @@ Docente: Lic. Edwin Hernández}
 \end{frame}
 
 \begin{frame}{Demostración: por qué RSA funciona}
-  Como $n=pq$ y $M\in U(n)$, el teorema chino del resto da
+  Como $n=pq$ y $M\in U(n)$, el teorema 8.3 de Gallian garantiza que
   \[
-    U(n)\cong U(p)\oplus U(q)\cong\mathbb Z_{p-1}\oplus\mathbb Z_{q-1}.
+    U(n)\cong U(p)\oplus U(q)
+  \]
+  Y al ser $p$ y $q$ primos, $U(p)$ y $U(q)$ son cíclicos. Por tanto cada uno es isomorfo a un grupo cíclico:
+  \[
+    U(p)\oplus U(q)\cong\mathbb Z_{p-1}\oplus\mathbb Z_{q-1}
   \]
   Si $m=\operatorname{mcm}(p-1,q-1)$, entonces para $x\in U(n)$:
   \[

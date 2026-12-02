@@ -1,0 +1,66 @@
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Rochester}
+\usecolortheme{beaver}
+\usefonttheme{serif}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+
+\setbeamertemplate{navigation symbols}{}
+
+\title[Colas M/M/1]{Teoría de Colas: Colas M/M/1}
+\author[E. Reyes y L. Hernández]{Emilio Gabriel Reyes Pérez\\
+\small 20242000121\\[2mm]
+Lester Iván Hernández Hernandez\\
+\small 20242000637}
+\institute[UNAH-VS]{Procesos Estocásticos (MM-435)\\
+Sección: 1200\\
+Universidad Nacional Autónoma de Honduras en el Valle de Sula (UNAH-VS)\\
+Docente: Ph.D. Marcos Orellana}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Introducción}
+
+\begin{frame}{Introducción: ¿qué es una cola M/M/1?}
+  \begin{itemize}
+    \item Modela clientes que llegan a un único servidor.
+    \item Las llegadas y los servicios siguen distribuciones exponenciales, con medias $1/\lambda$ y $1/\mu$.
+    \item Si el servidor está ocupado, el cliente espera su turno.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Introducción: características del modelo}
+  \begin{itemize}
+    \item \textbf{M/M/1}: llegadas markovianas, servicios markovianos y un servidor.
+    \item La distribución exponencial no tiene memoria y los clientes se atienden por orden de llegada.
+    \item El sistema es estable cuando
+    \[
+      \lambda<\mu.
+    \]
+    De lo contrario, la cola crece sin límite.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Introducción: aplicaciones}
+  \begin{itemize}
+    \item Se aplica a una caja, una ventanilla, un cajero, una impresora o un servidor.
+    \item Permite estimar:
+    \begin{itemize}
+      \item el tiempo promedio de espera;
+      \item el número de clientes;
+      \item la ocupación del servidor.
+    \end{itemize}
+    \item Estas medidas ayudan a evaluar la capacidad y detectar cuellos de botella.
+  \end{itemize}
+\end{frame}
+
+\end{document}

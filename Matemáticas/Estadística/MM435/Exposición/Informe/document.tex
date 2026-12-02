@@ -1,0 +1,142 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}    % Codificación UTF-8
+\usepackage[T1]{fontenc}       % Acentos correctos
+\usepackage[spanish]{babel}    % Traducción al español
+\usepackage{csquotes}          % Recomendado para biblatex con babel
+\usepackage{hyperref}          % Hipervínculos
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{graphicx}          % Imágenes
+\usepackage{caption}           % Mejor control de captions
+\usepackage{geometry}          % Márgenes
+\usepackage{fancyhdr}          % Encabezados y pies
+\usepackage{parskip}           % Mejor separación entre párrafos
+\usepackage[
+    backend=biber,
+    style=apa
+]{biblatex} 
+\bibliography{references.bib}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+\section{Teoría de Colas: Colas M/M/1}
+
+\subsection{Introducción}
+Una cola M/M/1 modela un sistema en el que los clientes llegan a un único servidor, es decir, a un recurso que puede atender a un solo cliente a la vez. Las llegadas siguen un proceso de Poisson con tasa $\lambda$; por ello, el tiempo entre llegadas se describe mediante una variable aleatoria exponencial con media $1/\lambda$. De igual manera, el tiempo de servicio se modela mediante una variable aleatoria exponencial, independiente de las llegadas, con media $1/\mu$.
+
+Cuando un cliente llega y el servidor está disponible, recibe atención de inmediato. Si el servidor está ocupado, el cliente espera en la cola y, una vez finalizado el servicio en curso, se atiende al siguiente cliente según el orden de llegada. La notación M/M/1 resume estas características: la primera \textit{M} representa las llegadas markovianas, la segunda \textit{M} representa los tiempos de servicio markovianos y el $1$ indica que existe un único servidor. La propiedad \textit{markoviana} se debe a que la distribución exponencial no tiene memoria; es decir, el tiempo restante no depende del tiempo que ya haya transcurrido.
+
+Entre las principales características del modelo se encuentran la aleatoriedad de las llegadas y de los tiempos de servicio, la presencia de un único servidor y la atención de los clientes según el orden de llegada. Para que el sistema alcance un estado estable, debe cumplirse $\lambda < \mu$; de lo contrario, la llegada promedio de clientes supera la capacidad promedio de atención y la cola tiende a crecer indefinidamente.
+
+Las colas M/M/1 se emplean como una aproximación para estudiar sistemas con un único punto de atención, como una caja de supermercado, una ventanilla bancaria, un cajero automático, una impresora compartida o un servidor que procesa solicitudes. En estos casos, el modelo permite estimar el tiempo promedio de espera, el número promedio de clientes en el sistema y la probabilidad de que el servidor esté ocupado, con el propósito de evaluar la capacidad del servicio y detectar posibles cuellos de botella.
+
+\subsection{¿Cuándo es aplicable?}
+Como se mencionó en la introducción, este modelo es aplicable para representar colas con un único servidor y una sola fila de espera. En este contexto, se entiende por servidor cualquier entidad encargada de <<atender>> a un <<cliente>>, mientras que los clientes son quienes llegan para recibir atención.
+
+En el modelo de colas M/M/1 se supone, en principio, que existe una sola cola: cada cliente que llega es atendido de inmediato si el servidor está disponible; de lo contrario, se incorpora a la fila y los clientes son atendidos según el orden de llegada. Además, se asume que las llegadas siguen un proceso de Poisson con tasa constante $\lambda$, mientras que los tiempos de servicio se modelan mediante variables aleatorias exponenciales, independientes de las llegadas, con parámetro constante $\mu$. En este contexto, $\lambda$ representa la tasa promedio de llegadas y $\mu$ la tasa promedio de servicio.
+
+Para que el sistema sea estable, la tasa de llegadas debe ser menor que la tasa de servicio; es decir, debe cumplirse $\lambda < \mu$. Esto se debe a que $1/\lambda$ representa el tiempo promedio entre llegadas, mientras que $1/\mu$ representa el tiempo promedio de servicio. Por tanto, la desigualdad anterior equivale a $1/\lambda > 1/\mu$: en promedio, debe transcurrir más tiempo entre llegadas que el requerido para atender a cada cliente. Si esta condición no se cumple, el sistema se satura, ya que el servidor no puede atender a todos los clientes que llegan y la cola crece indefinidamente.
+
+El modelo resulta particularmente útil para analizar una cola real. Si se observa que no se cumple la condición $\lambda < \mu$, se puede concluir que la cola no es estable y que es necesario optimizar el sistema para evitar su saturación. Para ello, junto con otros modelos de la teoría de colas, se pueden estudiar alternativas como añadir más servidores u optimizar los tiempos de atención.
+
+% \subsection{Desarrollo Matemático}
+% TODO: aquí deberia ir el desarrollo matemático del modelo, explicando su funcionamiento matemático. Pero de momento no lo haremos.
+
+\subsection{Ejemplo Ilustrativo}
+Como ejemplo ilustrativo, hemos decidido resolver el problema 13.1 de~\cite{harcholbalterPerformance}.
+
+\subsubsection{Ejercicio 13.1 --- Fila del baño}
+
+Se sabe que las mujeres pasan, en promedio, el doble de tiempo en el baño que los hombres~\footnote{Como curiosidad, para esto se cita a \textit{Flushing away Unfairness} de la revista \textit{The Economist} del 8 de julio de 2010. Donde menciona que las mujeres suelen tardar $89\pm7$ segundos, mientras que los hombres $39 \pm 6$ segundos.}. Sin embargo, el tiempo de espera, $E[T_Q]$, en la fila de las mujeres parece ser mucho mayor que el doble del tiempo de espera en la fila de los hombres. ¿Es esto una ilusión o una realidad?
+
+Modele la fila de las mujeres como una cola M/M/1 con tasa de llegada $\lambda$ y tasa de servicio $\mu$. Modele la fila de los hombres como una cola M/M/1 con la misma tasa de llegada $\lambda$ y tasa de servicio $2\mu$. Derive la razón
+\[
+\frac{E[T_Q^{\,\text{mujeres}}]}{E[T_Q^{\,\text{hombres}}]}
+\]
+como función de la carga $\rho=\frac{\lambda}{\mu}$ en la fila de las mujeres. ¿Cuál es el menor valor de esta razón? ¿Cuál es el mayor?
+
+\subsubsection*{Solución Analítica}
+
+\begin{quote}
+    Calculemos primero para las mujeres, con $\rho = \rho_{\text{mujeres}}$:
+
+    \[
+        E\!\left[T_Q^{\text{mujeres}}\right] = \frac{\rho}{\mu - \lambda}.
+    \]
+    
+    Ahora los hombres~\footnote{Note que $\rho_{\text{hombres}} = \dfrac{\lambda}{2\mu} = \dfrac{\rho}{2}$.}:
+    \[
+        E\!\left[T_Q^{\text{hombres}}\right] = \frac{\rho/2}{2\mu - \lambda}.
+    \]
+    
+    Ahora:
+    \begin{align*}
+        \frac{E\!\left[T_Q^{\text{mujeres}}\right]}{E\!\left[T_Q^{\text{hombres}}\right]}
+        &= \frac{\dfrac{\rho}{\mu-\lambda}}{\dfrac{\rho/2}{2\mu-\lambda}}
+        = \frac{\rho}{\mu-\lambda}\cdot\frac{2(2\mu-\lambda)}{\rho}
+        = \frac{2(2\mu-\lambda)}{\mu-\lambda} \\[4pt]
+        &= \frac{2\mu + 2(\mu-\lambda)}{\mu-\lambda}
+        = \frac{2\mu}{\mu-\lambda} + 2
+        = \frac{2}{1-\rho} + 2
+        = \frac{2 + 2(1-\rho)}{1-\rho} \\[4pt]
+        &= \boxed{\frac{2(2-\rho)}{1-\rho}}
+    \end{align*}
+    
+    Por lo que la función de la razón es
+    \[
+        f(\rho) = \frac{E\!\left[T_Q^{\text{mujeres}}\right]}{E\!\left[T_Q^{\text{hombres}}\right]}
+    = \frac{2(2-\rho)}{1-\rho}.
+    \]
+    
+    Lógicamente $\rho > 0$, pues se asume $\lambda, \mu > 0$. Es más, como se asume que la fila del baño no es inestable:
+    \[
+        \lambda < \mu \;\Rightarrow\; \frac{\lambda}{\mu} < 1 \;\Rightarrow\; \rho < 1,
+    \]
+
+    (y se observa que $\lim_{\rho\to 1^-} \frac{2(2-\rho)}{1-\rho} = +\infty$), por lo cual:
+    \[
+        \boxed{0 < \rho < 1}
+    \]
+    
+    En ese intervalo:
+    \begin{align*}
+        \min\big(f(\rho)\big) &= 4 \quad \text{para } \rho \to 0, \\
+        \max\big(f(\rho)\big) &= f(\rho) \to +\infty \quad \text{para } \rho \to 1.
+    \end{align*}
+    
+    \begin{center}
+        \begin{tikzpicture}
+            \begin{axis}[
+                axis lines=middle,
+                xlabel={$\rho$}, ylabel={$f(\rho)$},
+                xmin=-0.3, xmax=1.6,
+                ymin=-1, ymax=16,
+                xtick={1}, ytick={4},
+                width=9cm, height=7cm,
+                every axis x label/.style={at={(current axis.right of origin)}, anchor=west},
+                every axis y label/.style={at={(current axis.above origin)}, anchor=south},
+                clip=true,
+            ]
+                % rama relevante: 0 < rho < 1
+                \addplot[thick, domain=0:0.9, samples=100] {2*(2-x)/(1-x)};
+                % asíntota vertical
+                \draw[dashed] (axis cs:1,-1) -- (axis cs:1,16);
+                % punto en (0,4)
+                \addplot[only marks, mark=o, mark size=2pt] coordinates {(0,4)};
+            \end{axis}
+        \end{tikzpicture}
+    \end{center}
+    
+    Ahora, ¿cómo interpretamos esto?
+    
+    Pues sencillo, no es una ilusión. Si bien las mujeres tardan en promedio 2 veces más en el baño que los hombres, en promedio una mujer tardaría al menos 4 veces más tiempo en la fila del baño que un hombre. Aunque siempre será más de 4 veces más.
+\end{quote}
+
+\nocite{*}
+\printbibliography{}
+
+\end{document}
