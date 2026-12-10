@@ -1,0 +1,137 @@
+% ====== Tipo de archivo ======
+%\documentclass[journal]{IEEEtran}
+\documentclass{article}
+
+\input{Formato.tex}
+
+\input{Portada.tex}
+
+\begin{document}
+    \portada{}
+    \newpage
+    
+    \section{Colas M/M/1}
+
+    Los modelos de colas M/M/1 son el tipo de modelo de colas más simple de todos. Consiste en un sistema con un solo servidos, sin límite de capacidad y con llegadas y tiempos de servicios markovianos que siguen una distribución exponencial. Esto es precisamente lo que describe su notación (llamada notación de Kendall), siendo la primera M la distribución de llegadas, la segunda M la distribución de servicios y el 1 el número de servidores.
+
+    Al ser un modelo de colas markoviano, no posee memoria. Además, se atiende siguiendo el principio FIFO.\@
+
+    El sistema puede, o no, ser estable. Y su estabilidad depende de la tasa de llegadas y la tasa de servicios. Estas son $\lambda$ y $\mu$, respectivamente. La tasa de llegadas es la cantidad de clientes que llegan al sistema por unidad de tiempo, mientras que la tasa de servicios es la cantidad de clientes que el servidor puede atender por unidad de tiempo. La condición de estabilidad es que la tasa de llegadas sea menor a la tasa de servicios, es decir, $\lambda < \mu$. En caso contrario, el sistema no será estable y la cola crecerá indefinidamente.
+
+    Se define a la intensidad de tráfico como $\rho = \frac{\lambda}{\mu}$. Esta es la probabilidad de que el servidor esté ocupado. Además de las medidas de desempeño, que son $L_q$, $L_s$, $W_q$ y $W_s$, que representan la longitud promedio de la cola, la longitud promedio del sistema, el tiempo promedio de espera en la cola y el tiempo promedio de espera en el sistema, respectivamente. Estas medidas se pueden calcular con las siguientes fórmulas:
+
+    \begin{align*}
+        L_q &= \frac{\rho^2}{1 - \rho} \\
+        L_s &= \frac{\rho}{1 - \rho} \\
+        W_q &= \frac{\rho}{\mu(1 - \rho)} \\
+        W_s &= \frac{1}{\mu(1 - \rho)}
+    \end{align*}
+
+    Por último, se puede calcular la probabilidad de que haya $n$ clientes en el sistema, que se denota como $P_n$. Esta probabilidad se calcula con la siguiente fórmula:
+
+    \begin{align*}
+        P_n = (1 - \rho)\rho^n
+    \end{align*}
+
+    Particularmente, la probabilidad de que el sistema esté vacío es $P_0 = 1 - \rho$.
+
+    Más allá de eso, solo agregaría el hecho que este modelo de colas, al igual que el resto que se ven más adelante, consiste en un proceso de nacimiento y muerte, por lo que se puede modelar con una cadena de Markov. En este caso, la cadena de Markov es unidimensional y tiene infinitos estados, siendo cada estado el número de clientes en el sistema. De hecho, de este planteamienteo es fácil deducir la ecuación en diferencia que permite encontrar las probabilidades.
+
+    Además, este modelo en particular tiene especial importancia por lo sencillo que es plantearlo y analizarlo. Pero es esa misma sencillez la que lo hace poco realista, aunque igual basta para muchos casos. Una de las preguntas fundamentales que se buscan responder con este modelo es, precisamente, cuánto tiempo pasa un cliente en el sistema, cuánto tiempo está libre el servidor o si el sistema es o no estable. Por mencionar un ejemplo particular: un solo cajero automático en un banco; donde podemos preguntarnos ¿cuántas personas habrán en promedio en la fila?
+
+    \section{Colas M/M/c}
+
+    La generalización del modelo anterior, en este caso tenemos una cantidad $c$ de servidores. El resto de características son las mismas que en el modelo M/M/1. La condición de estabilidad es practicamente igual, solo que toma en cuenta la cantidad de servidores, es decir, $\lambda < c\mu$. La intensidad de tráfico se define como $\rho = \frac{\lambda}{c\mu}$. Y se define un nuevo parámetro, que es $a=\frac{\lambda}{\mu}$, la carga ofrecida.
+
+    Y el resto de variables de desempeño se calculan con las siguientes fórmulas:
+
+    \begin{align*}
+        L_q &= \frac{P_0 a^c \rho}{c!{(1 - \rho)}^2} \\
+        L_s &= L_q + a \\
+        W_q &= \frac{L_q}{\lambda} \\
+        W_s &= W_q + \frac{1}{\mu}
+    \end{align*}
+
+    En realidad es poco más lo que se puede hablar de este modelo sin repetir las cosas que se mencionaron en el anterior. Pues la diferencia entre los dos modelos es simplemente que en el modelo de colas M/M/c hay más servidores, por lo que se puede decir que el modelo M/M/1 es un caso particular del modelo M/M/c, con $c=1$. Por lo que la mayoría de las cosas que se mencionaron en el modelo anterior son aplicables a este modelo también.
+
+    En este caso la preguntas preguntas se centran más en la cantidad de servvidores que se necesitan para que el sistema sea estable, cómo afecta el número de servidores al tiempo de espera y tamaño de la cola, o si vale la pena agregar más servidores o basta con mejorar la tasa de servicio de los servidores que ya existen. Por mencionar un ejemplo particular: las filas en un supermercado con varios cajeros; donde podemos preguntarnos, ¿vale la pena contratar otro cajero o sería mejor entrenar los que ya están para que sean más rápidos?
+
+    \section{Colas M/M/1/K}
+
+    Este modelo es una variación del modelo M/M/1, con la diferencia que en este no tenemos capacidad infinita en el sistema, es decir, la cola no puede crecer para siempre, sino que tiene un límite de capacidad de $K$ (por eso la notación ahora tiene una $K$) individuos en el sistema. Esto significa que el sistema se puede llenar, y al llenarse no puede aceptar más clientes, por lo que los rechazará.
+
+    Esto presenta ventajas y desventajas. La ventaja es que el sistema no puede crecer indefinidamente, es decir, nunca será inestable, sino que siempre tendrá un límite de clientes en el sistema. La desventaja es que al tener un límite de capacidad, el sistema puede rechazar clientes, lo que puede ser un problema dependiendo del contexto.
+
+    Se mantienen los mismos parámetros que en el modelo M/M/1, es decir, la tasa de llegadas, a excepción que se le ha agregado un parámetro más, que es la capacidad del sistema $K$. La condición de estabilidad ya no aplica, pues el sistema nunca será inestable. La intensidad de tráfico se mantiene igual, $\rho = \frac{\lambda}{\mu}$.
+
+    Se definen las mismas medidas de desempeño, pero ahora se calculan con las siguientes fórmulas:
+
+    \begin{align*}
+        L_s &= \sum_{n=0}^{K}nP_n \\
+        L_q &= L - (1 - P_0) \\
+        W_s &= \frac{L}{\lambda(\lambda_{ef})} \\
+        W_q &= W_s - \frac{1}{\mu}
+    \end{align*}
+
+    Y se tiene que:
+
+    \begin{align*}
+        \lambda_{ef} &= \lambda(1 - P_K)\\
+        \rho_{ef} &= \frac{\lambda_{ef}}{\mu}\\
+        P_0 &= \begin{cases}
+            \frac{1 - \rho}{1 - \rho^{K + 1}} & \text{si } \rho \neq 1\\
+            \frac{1}{K + 1} & \text{si } \rho = 1
+        \end{cases}\\
+        P_n &= \begin{cases}
+            P_0 \rho^n & \text{si } \rho \neq 1\\
+            \frac{1}{K+1} & \text{si } \rho = 1
+        \end{cases}
+    \end{align*}
+
+    De ahí en más las preguntas que se pueden plantear son usualmente similares a los modelos anteriores, a excepción de una que explota la particularidad de este modelo: la probabilidad de rechazar un cliente o el promedio de rechazos que se realizan. Lo cual puede ser particularmente importante dependiendo del contexto. Por mencionar uno (que leí mientras buscaba ejercicios para mi modelo) tenemos el caso del análisis de un servidor y un buffer de tamaño finito, donde se tomaba al procesador como el servidor, a los procesos como clientes y al buffer como la cola. En ese caso era importante minimizar la cantidad de procesos que se rechazaban, pues mientras más procesos se rechazaban más notorio sería para el usuario, pero no se podía aumentar el tamaño del buffer, pues eso aumentaba el costo del equipo. En casos como ese se analiza el costo-beneficio de aumentar el tamaño del buffer (aumentar $K$) o mejorar la tasa de servicio (aumentar $\mu$) del procesador, para minimizar la cantidad de procesos rechazados.
+    
+    \section{Colas M/M/c/K}
+
+    La generalización del modelo anterior, en este caso tenemos una cantidad $c$ de servidores y un límite de capacidad de $K$ individuos en el sistema. El resto de características son las mismas que en el modelo M/M/1/K. La condición de estabilidad ya no aplica, pues el sistema nunca será inestable. La intensidad de tráfico se mantiene iguales, $\rho = \frac{\lambda}{c\mu}$.
+
+    Se puede interpretar también como una combinación de los modelos M/M/c y M/M/1/K, por lo que se pueden aplicar las fórmulas de ambos modelos para calcular las medidas de desempeño.
+
+    Por ejemplo, los parámetros de tráfico serían:
+    \begin{align*}
+        a &= \frac{\lambda}{\mu}\\
+        \rho &= \frac{a}{c}
+    \end{align*}
+
+    Notando que $\rho$ no es necesariamente la utilización real del sistema.
+
+    Más allá de eso solo me parece verdaderamente importante citar las fórmulas para calcular las medidas de desempeño, que son las siguientes:
+
+    \begin{align*}
+        L_q &= P_0 \frac{a^c}{c!}\begin{cases}
+            \frac{\rho [1 - (m+1)\rho^m + m\rho^{m+1}]}{{(1-\rho)}^2} & \text{si } \rho \neq 1\\
+            \frac{m(m+1)}{2} & \text{si } \rho = 1
+        \end{cases}\\
+        L_s &= L_q + \frac{\lambda_{ef}}{\mu}\\
+        W_q &= \frac{L_q}{\lambda_{ef}}\\
+        W_s &= W_q + \frac{1}{\mu}
+    \end{align*}
+
+    Con $\lambda_{ef} = \lambda(1 - P_K)$ y $m = K - c$. 
+
+    Con respecto a este modelo, es mucho más general y realista, además de que es capaz de modelar una gran cantidad de situaciones. De igual forma, permite analizar la variación de distintos parámetros (como las medidas de desempeño) al variar la cantidad de servidores y capacidad del sistema bajo una gran cantidad de contextos. Por mencionar un ejemplo particular: un call center con varios agentes y una cantidad limitada de llamadas en espera; donde podemos preguntarnos, ¿vale la pena contratar otro agente o sería mejor aumentar la capacidad de llamadas en espera?
+
+    \section{Colas M/M/$\infty$}
+
+    Este modelo es una variación del modelo M/M/c, podemos decir que es un casi límite del mismo, pues en este se considera que se tienen servidores infinitos. Esto significa que no hay cola (lo cual es un poco irónico, un modelo de colas sin cola), pues siempre que llega un cliente existe un servidor disponible para atenderlo.
+
+    Esto tiene diversas implicaciones, como que $L_q = 0$ y $W_q = 0$, pues no hay cola. Además, la condición de estabilidad ya no aplica, pues el sistema nunca será inestable. La intensidad de tráfico se mantiene igual, $\rho = \frac{\lambda}{\mu}$.
+
+    Por otro lado, las demás medidas de desempeño se calculan con las siguientes fórmulas:
+    \begin{align*}
+        L_s &= \rho\\
+        W_s &= \frac{1}{\mu}
+    \end{align*}
+
+    Ahora, uno puede preguntarse, ¿para qué sirve un modelo de colas sin cola? Pues este modelo es útil para modelar situaciones donde no hay límite en la cantidad de servidores, como por ejemplo, el uso de redes sociales. Sin duda alguna, a una empresa que desarrolla una red social le interesa saber cuánto tiempo pasa un usuario en la red social. Por mencionar un ejemplo particular: un servicio de streaming de video; donde podemos preguntarnos, ¿cuánto tiempo pasa un usuario viendo videos en promedio? ¿Cuántos servidores están activos en promedio? ¿Cómo es el tráfico de usuarios en la plataforma? entre otras.
+
+\end{document} 
