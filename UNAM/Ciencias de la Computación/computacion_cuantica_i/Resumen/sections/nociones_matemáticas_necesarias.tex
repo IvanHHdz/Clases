@@ -1,0 +1,108 @@
+\section{Nociones Matemáticas Necesarias}
+
+\subsection{Números Complejos}
+
+Considere la ecuación:
+\begin{equation}
+    x^2 + 1 = 0\label{eq:ecuacion_x2}
+\end{equation}
+Es fácil notar que esta ecuación no posee soluciones dentro del conjunto de los reales. Esto ya que al despejar para $x$ obtenemos:
+\[
+    x = \pm \sqrt{-1}
+\]
+Esto es un problema pues no existe ningún número real que al elevarse al cuadrado nos dé un número  negativo ($\forall x\in\mathbb{R}, x^2 \ge 0$) y por lo mismo la raíz cuadrada no está definida para valores negativos (su dominio son todos los reales no negativos $\mathbb{R}\ge 0$).
+
+Es al buscar solucionar problemas como este que llegamos a definir la unidad imaginaria $i$. La cual se define precisamente como la solución de~\eqref{eq:ecuacion_x2}:
+\begin{equation}
+    i = \sqrt{-1}\label{eq:unidad_imaginaria}
+\end{equation}
+
+Así pues, definimos al conjunto de los números complejos, denotado por $\mathbb{C}$, como:
+\[
+    \mathbb{C} = \{z = a + ib \,|\, a,b\in\mathbb{R}\}
+\]
+Donde $i$ es la unidad imaginaria, definida por~\eqref{eq:unidad_imaginaria}. Solemos llamar a $a$ como la parte real y a $b$ como la parte imaginaria.
+
+Los números complejos usualmente se representan dentro del plano complejo, mismo que es muy similar al plano cartesiano de $\mathbb{R}^2$. En esta representación, el eje $x$ es el eje real, donde se grafica la parte real; y el eje $y$ es el eje imaginario, donde se grafica la parte imaginaria. Por lo que el número $a + ib$ se representa como un punto $(a, b)$ del plano complejo.
+
+\subsubsection{Operaciones en los complejos}
+
+Sean $z_1, z_2 \in \mathbb{C}$ tal que:
+\begin{align*}
+    z_1 = a+ib\\
+    z_2 = c+id
+\end{align*}
+Definimos la suma de la siguiente manera:
+\begin{align*}
+    z_1 + z_2   &= (a+ib)+(c+id)\\
+                &= a + ib + c + id\\
+                &= (a + c) + i(b+d)
+\end{align*}
+Note que, como $(a+c) \in \mathbb{R}$ y $(b+d) \in \mathbb{R}$, $(z_1 + z_2) \in \mathbb{C}$.
+
+La resta es análoga:
+\begin{align*}
+    z_1 - z_2   &= (a+ib)-(c+id)\\
+                &= a + ib - c - id\\
+                &= (a - c) + i(b-d)
+\end{align*}
+Y de igual forma $(z_1 - z_2) \in \mathbb{C}$.
+
+En cuanto a la multiplicación, tenemos:
+\begin{align*}
+    z_1 z_2 &= (a + ib)(c + id)\\
+            &= ac + iad + ibc + i^2 db\\
+            &= ac + i(ad + bc) - db\\
+            &= (ac - db) + i (ad + bc)
+\end{align*}
+Cumpliendo que $z_1z_2 \in \mathbb{C}$ también.
+
+También tenemos dos operaciones más asociadas a los complejos: el módulo y el conjugado.
+
+El módulo de $z$, representado por $\norm{z}$, geométricamente representa la distancia del punto en el plano complejo del propio $z$ al origen. Por el teorema de Pitágoras esto es:
+\[
+    \norm{z} = \sqrt{a^2 + b^2}
+\]
+
+Mientras que el conjugado de $z = a + ib$, denotado por $\bar{z}$, se define como:
+\[
+    \bar{z} = a - ib
+\]
+
+Note que, al calcular $z\bar{z}$ se obtiene:
+\begin{align*}
+    z\bar{z}    &= (a + ib)(a-ib)\\
+                &= a^2 - i^2 b^2\\
+                &= a^2 + b^2\\
+                &= {\norm{z}}^2
+\end{align*}
+
+Es decir:
+\begin{equation*}
+    z\bar{z} = {\norm{z}}^2
+\end{equation*}
+
+En cuanto a la división compleja, tenemos que realizar algunos arreglos. Nos quedará:
+\begin{align*}
+    \frac{z_1}{z_2} &= \frac{z_1}{z_2} \frac{\bar{z_2}}{\bar{z_2}}\\
+                    &= \frac{z_1\bar{z_2}}{{\norm{z_2}}^2}\\
+                    &= \frac{(ac + db) + i (- ad + bc)}{c^2 + d^2}\\
+                    &= \frac{ac + db}{c^2 + d^2} + \frac{bc - ad}{c^2 + d^2}i
+\end{align*}
+Que también cumple con con que $\frac{z_1}{z_2} \in \mathbb{C}$.
+
+\subsubsection{Fórmula de Euler}
+
+Esta fórmular funciona como una analogía de expresar un vector en coordenadas polares. Permitiéndonos expresar un número complejo en términos de su magnitud (o norma) y su ángulo. La fórmula de Euler es:
+\begin{equation*}
+    e^{\theta i} = \cos\theta + i \sin\theta
+\end{equation*}
+Es sencillo ver que $\norm{e^{\theta i}} = 1$ por la identidad pitagórica. Es por eso que para poder expresar cualquier número complejo basta con multiplicar por la magnitud:
+\begin{equation*}
+    re^{\theta i} = r(\cos\theta + i \sin\theta)
+\end{equation*}
+Y claro, calcular su ángulo es sencillo, por identidades trigonométricas se llega que:
+\begin{equation*}
+    \theta = \arctan\left(\frac{b}{a}\right)
+\end{equation*}
+Para un $z\in\mathbb{C}$ con $z = a+ib$.
